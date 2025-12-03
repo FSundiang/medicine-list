@@ -1,0 +1,58 @@
+<div class="container">
+  <h2>Available Medicine</h2>
+
+  <div class="search-bar">
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Enter medicine name or generic name"
+      [(ngModel)]="searchTerm"
+    />
+    <button class="search-btn">Search</button>
+  </div>
+
+  <div class="filter">
+    <select [(ngModel)]="selectedStatus">
+      <option value="All">All</option>
+      <option value="In Stock">In Stock</option>
+      <option value="Out of Stock">Out of Stock</option>
+      <option value="Limited Stock">Limited Stock</option>
+    </select>
+  </div>
+</div>
+
+  <div class="grid">
+    <div class="card" *ngFor="let med of filteredMedicines">
+      <div
+  class="status"
+  [ngClass]="{
+    'in-stock': med.status === 'In Stock',
+    'limited-stock': med.status === 'Limited Stock',
+    'out-of-stock': med.status === 'Out of Stock'
+  }"
+>
+  {{ med.status }}
+</div>
+
+      <h3>{{ med.name }}</h3>
+      <p class="brand">Generic: {{ med.brand }}</p>
+
+      <p class="price">
+        Price<br />
+        <strong>₱{{ med.priceMin }} - {{ med.priceMax }}</strong>
+      </p>
+
+      <p>Available at {{ med.pharmacies.length }} Pharmacy nearby</p>
+      <ul>
+        <li *ngFor="let p of med.pharmacies">{{ p.name }}</li>
+      </ul>
+
+      <a href="#" class="preorder">Pre-Order ></a>
+
+      <div class="actions">
+        <button class="map-btn">View on Map</button>
+        <button class="dir-btn">Get Directions</button>
+      </div>
+    </div>
+  </div>
+</div>
